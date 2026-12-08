@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lamounierbeneficios.com.br/sitemap.xml
