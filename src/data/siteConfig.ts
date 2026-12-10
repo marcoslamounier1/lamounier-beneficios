@@ -41,17 +41,23 @@ export const SITE_CONFIG = {
 
 function isMobileDevice(): boolean {
   if (typeof navigator === 'undefined') return false;
-  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+  const uaMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+  const touchTablet =
+    typeof window !== 'undefined' &&
+    navigator.maxTouchPoints > 1 &&
+    window.innerWidth <= 1024;
+  return uaMobile || touchTablet;
 }
 
 /**
- * No celular (ou forceApp=true) usa api.whatsapp.com/send (maior compatibilidade para abrir o app com o número e mensagem).
- * No computador abre direto no WhatsApp Web (web.whatsapp.com) sem pedir para instalar/abrir app desktop.
+ * No celular/tablet (ou forceApp=true) usa o formato oficial api.whatsapp.com/send com type=phone_number
+ * (abre o app WhatsApp direto no celular e oferece abrir o app instalado no desktop).
+ * No computador abre direto no WhatsApp Web (web.whatsapp.com).
  */
 export function buildWhatsAppUrl(message: string, forceApp = false): string {
   const encoded = encodeURIComponent(message);
   if (forceApp || isMobileDevice()) {
-    return `https://api.whatsapp.com/send?phone=${SITE_CONFIG.whatsappNumber}&text=${encoded}`;
+    return `https://api.whatsapp.com/send/?phone=${SITE_CONFIG.whatsappNumber}&text=${encoded}&type=phone_number&app_absent=0`;
   }
   return `https://web.whatsapp.com/send?phone=${SITE_CONFIG.whatsappNumber}&text=${encoded}`;
 }
