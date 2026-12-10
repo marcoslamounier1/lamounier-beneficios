@@ -45,13 +45,13 @@ function isMobileDevice(): boolean {
 }
 
 /**
- * No celular abre o aplicativo WhatsApp (wa.me).
+ * No celular (ou forceApp=true) usa api.whatsapp.com/send (maior compatibilidade para abrir o app com o número e mensagem).
  * No computador abre direto no WhatsApp Web (web.whatsapp.com) sem pedir para instalar/abrir app desktop.
  */
 export function buildWhatsAppUrl(message: string, forceApp = false): string {
   const encoded = encodeURIComponent(message);
   if (forceApp || isMobileDevice()) {
-    return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encoded}`;
+    return `https://api.whatsapp.com/send?phone=${SITE_CONFIG.whatsappNumber}&text=${encoded}`;
   }
   return `https://web.whatsapp.com/send?phone=${SITE_CONFIG.whatsappNumber}&text=${encoded}`;
 }
@@ -235,10 +235,16 @@ export const SERVICES_PJ = [
 
 export const SERVICES_PF = [
   {
-    tag: 'Escolha Segura',
-    title: 'Planos Familiares, Individuais & Sênior (49+)',
+    tag: 'Para Você (1 Vida)',
+    title: 'Planos Individuais & Coletivos por Adesão',
     description:
-      'Curadoria personalizada considerando hospitais de referência, perfil de uso e opções dedicadas como MedSênior e Best Senior.',
+      'Opções individuais regulamentadas pela ANS e planos por adesão via nossas administradoras parceiras (Qualicorp, Allcare, Supermed, Servix e outras), desenhados para o seu perfil e orçamento.',
+  },
+  {
+    tag: 'Família & 49+',
+    title: 'Planos Familiares & Linha Sênior (49+)',
+    description:
+      'Curadoria personalizada considerando hospitais de referência, perfil de uso da família e operadoras dedicadas à melhor idade como MedSênior e Best Saúde.',
   },
   {
     tag: 'Troca Inteligente',
@@ -247,16 +253,10 @@ export const SERVICES_PF = [
       'Verificamos regras de portabilidade, compra de carência e janelas promocionais para você migrar de plano sem ficar descoberto.',
   },
   {
-    tag: 'Saúde Bucal',
-    title: 'Planos Odontológicos',
+    tag: 'Proteção Completa',
+    title: 'Planos Odontológicos & Seguro de Vida',
     description:
-      'Cobertura preventiva e especializada com ampla rede credenciada para complementar a proteção da família.',
-  },
-  {
-    tag: 'Patrimônio & Família',
-    title: 'Seguro de Vida Personalizado',
-    description:
-      'Proteção financeira e planejamento sucessório ajustados à fase de vida e às prioridades da sua família.',
+      'Cobertura odontológica (Odontoprev e Odontogroup) e seguro de vida personalizado para proteção financeira e tranquilidade da sua família.',
   },
 ];
 

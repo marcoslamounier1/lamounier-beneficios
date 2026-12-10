@@ -11,12 +11,18 @@ import {
   RefreshCcw,
   ShieldCheck,
   User,
+  Users,
 } from 'lucide-react';
 import { buildWhatsAppUrl } from '../data/siteConfig';
 import { submitLeadByEmail } from '../utils/leadSubmit';
 import { formatBrazilPhone, isValidBrazilPhone, isValidEmail } from '../utils/formatters';
 
-type ProfileType = 'Empresas & Indústrias (CNPJ)' | 'Empreendedor (MEI)' | 'Família / Sênior (49+)' | '';
+type ProfileType =
+  | 'Empresas & Indústrias (CNPJ)'
+  | 'Empreendedor (MEI)'
+  | 'Plano Individual'
+  | 'Família & Sênior (49+)'
+  | '';
 
 interface Answers {
   profile: ProfileType;
@@ -58,10 +64,16 @@ const PROFILES: { value: ProfileType; label: string; desc: string; icon: typeof 
     icon: Building2,
   },
   {
-    value: 'Família / Sênior (49+)',
-    label: 'Família & Sênior (49+)',
-    desc: 'Indicação personalizada por rede hospitalar, incluindo opções MedSênior e Best Saúde.',
+    value: 'Plano Individual',
+    label: 'Plano Individual',
+    desc: 'Planos individuais (1 vida) e coletivos por adesão com as melhores operadoras e administradoras.',
     icon: User,
+  },
+  {
+    value: 'Família & Sênior (49+)',
+    label: 'Família & Sênior (49+)',
+    desc: 'Indicação personalizada para famílias e público 49+ (MedSênior, Best Saúde e nacionais).',
+    icon: Users,
   },
 ];
 
@@ -85,7 +97,8 @@ const COVERAGE_OPTIONS = [
 ];
 
 const LIVES_OPTIONS = [
-  '1 a 2 vidas',
+  'Apenas 1 vida (Individual)',
+  '2 vidas',
   '3 a 9 vidas',
   '10 a 29 vidas',
   '30 a 99 vidas (isenção legal de carência)',
@@ -132,6 +145,14 @@ export function DiagnosticWizard() {
         title: 'Curadoria de Tabelas Empresariais para MEI',
         summary:
           'Verificaremos elegibilidade do seu MEI, regras de carência e o melhor equilíbrio entre abrangência regional ou nacional para você e sua família.',
+      };
+    }
+    if (answers.profile === 'Plano Individual') {
+      return {
+        badge: 'Estratégia Plano Individual',
+        title: 'Curadoria de Planos Individuais & Coletivos por Adesão',
+        summary:
+          'Compararemos opções individuais regulamentadas pela ANS e planos por adesão nas nossas 9 administradoras parceiras para encontrar a melhor rede hospitalar dentro do seu orçamento.',
       };
     }
     return {
@@ -221,7 +242,7 @@ export function DiagnosticWizard() {
                   Selecione o perfil que melhor representa sua necessidade hoje.
                 </p>
 
-                <div className="grid sm:grid-cols-3 gap-4">
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   {PROFILES.map((item) => {
                     const Icon = item.icon;
                     const active = answers.profile === item.value;

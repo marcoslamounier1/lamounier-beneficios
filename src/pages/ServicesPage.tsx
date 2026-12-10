@@ -24,7 +24,7 @@ export function ServicesPage() {
             Soluções Consultivas
           </span>
           <h1 className="mt-3 text-4xl sm:text-5xl font-semibold leading-tight max-w-3xl">
-            Soluções sob medida para empresas, indústrias, MEIs e famílias
+            Soluções sob medida para empresas, indústrias, MEIs, planos individuais e famílias
           </h1>
           <p className="mt-4 text-sm sm:text-base text-white/75 max-w-2xl leading-relaxed">
             Mais do que intermediação de vendas: entregamos estudo imparcial entre operadoras, auditoria de contratos e acompanhamento contínuo de pós-venda.
@@ -59,7 +59,7 @@ export function ServicesPage() {
                 }`}
               >
                 <Users className="w-4 h-4" />
-                Família & Sênior (49+)
+                Individual, Família & Sênior (49+)
               </button>
             </div>
 

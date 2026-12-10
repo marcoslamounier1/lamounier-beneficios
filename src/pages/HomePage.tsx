@@ -44,7 +44,7 @@ export function HomePage() {
               </h1>
 
               <p className="mt-6 text-sm sm:text-base text-white/78 max-w-2xl leading-relaxed">
-                Atendimento regional e nacional para <strong className="text-white">empresas, indústrias, MEIs e famílias</strong> — com revisão técnica de valores do contrato atual, pesquisa de mercado e orientação segura sobre reajustes e normativas da ANS.
+                Atendimento regional e nacional para <strong className="text-white">empresas, indústrias, MEIs, planos individuais e famílias</strong> — com revisão técnica de valores do contrato atual, pesquisa de mercado e orientação segura sobre reajustes e normativas da ANS.
               </p>
 
               <div className="mt-8 flex flex-col sm:flex-row gap-3.5">
@@ -112,7 +112,7 @@ export function HomePage() {
                   </div>
                 </div>
 
-                <div className="hidden sm:flex items-center gap-3 absolute -left-8 bottom-12 bg-white text-[#0B1E2D] px-4 py-3 rounded-xl shadow-xl border border-[#EFEFEF]">
+                <div className="hidden sm:flex items-center gap-3 absolute -left-8 top-8 bg-white text-[#0B1E2D] px-4 py-3 rounded-xl shadow-xl border border-[#EFEFEF]">
                   <div className="w-9 h-9 rounded-full bg-[#0B1E2D] flex items-center justify-center shrink-0">
                     <ShieldCheck className="w-4 h-4 text-[#C5A47E]" />
                   </div>
@@ -195,7 +195,7 @@ export function HomePage() {
                   <Compass className="w-6 h-6" />
                 </div>
                 <span className="text-[11px] font-bold uppercase tracking-widest text-[#1C394C]/70">
-                  1 minuto • Empresas, MEI e Famílias
+                  1 minuto • Empresas, MEI, Individual e Família
                 </span>
                 <h3 className="mt-2 text-2xl sm:text-3xl font-semibold text-[#0B1E2D] group-hover:text-[#1C394C]">
                   Diagnóstico Interativo de Perfil

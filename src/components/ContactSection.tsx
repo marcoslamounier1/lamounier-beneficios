@@ -234,6 +234,7 @@ export function ContactSection() {
                     <option>Empresas & Indústrias (CNPJ)</option>
                     <option>Auditoria de Contrato & Revisão de Valores</option>
                     <option>Empreendedor (MEI)</option>
+                    <option>Plano Individual</option>
                     <option>Plano Familiar / Sênior (49+)</option>
                     <option>Odontológico, Seguro de Vida ou Predial</option>
                   </select>
