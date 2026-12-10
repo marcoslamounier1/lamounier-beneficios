@@ -1,4 +1,4 @@
-import { buildLeadEmailHtml, type LeadEmailData } from './emailTemplate.ts';
+import { buildLeadEmailHtml, buildLeadEmailText, type LeadEmailData } from './emailTemplate.ts';
 
 interface ReqLike {
   method?: string;
@@ -34,12 +34,14 @@ export async function processLeadSubmission(
     .filter(Boolean);
 
   const html = buildLeadEmailHtml(payload);
+  const text = buildLeadEmailText(payload);
 
   const resendBody: Record<string, unknown> = {
     from: fromEmail,
     to: toEmails,
-    subject: payload.subject || `[Lamounier Benefícios] ${payload.origin} — ${payload.name}`,
+    subject: payload.subject || `Nova solicitação (${payload.origin}) — ${payload.name}`,
     html,
+    text,
   };
 
   if (ccEmails.length > 0) {

@@ -16,6 +16,23 @@ function escapeHtml(str: string): string {
     .replace(/'/g, '&#39;');
 }
 
+export function buildLeadEmailText(data: LeadEmailData): string {
+  const lines = [
+    `Lamounier Benefícios — Novo lead recebido pelo portal`,
+    `Canal de origem: ${data.origin}`,
+    `Nome / Empresa: ${data.name || 'Não informado'}`,
+    `WhatsApp / Telefone: ${data.phone || 'Não informado'}`,
+    `E-mail: ${data.email || 'Não informado'}`,
+  ];
+  if (data.details) {
+    for (const [k, v] of Object.entries(data.details)) {
+      if (v && v.trim()) lines.push(`${k}: ${v}`);
+    }
+  }
+  lines.push('', 'Portal: https://lamounierbeneficios.com.br');
+  return lines.join('\n');
+}
+
 export function buildLeadEmailHtml(data: LeadEmailData): string {
   const cleanDigits = (data.phone || '').replace(/\D/g, '');
   const hasValidPhone = cleanDigits.length >= 10;

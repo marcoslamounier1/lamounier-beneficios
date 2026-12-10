@@ -199,7 +199,7 @@ export function DiagnosticWizard() {
     setEmailFeedback(null);
     const res = await submitLeadByEmail({
       origin: 'Diagnóstico Interativo',
-      subject: `[DIAGNÓSTICO] Lamounier Benefícios — ${answers.name} (${answers.profile})`,
+      subject: `Novo diagnóstico de ${answers.name} (${answers.profile}) — Lamounier Benefícios`,
       name: answers.name,
       email: answers.email || undefined,
       phone: answers.phone || undefined,

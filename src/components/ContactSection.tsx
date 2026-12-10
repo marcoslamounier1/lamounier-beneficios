@@ -46,7 +46,7 @@ export function ContactSection() {
 
     const res = await submitLeadByEmail({
       origin: 'Solicitar Contato',
-      subject: `[SOLICITAR CONTATO] Lamounier Benefícios — ${name} (${subject})`,
+      subject: `Novo contato de ${name} (${subject}) — Lamounier Benefícios`,
       name,
       email,
       phone,
