@@ -41,7 +41,7 @@ export function buildLeadEmailHtml(data: LeadEmailData): string {
     `Olá ${data.name || ''}! Aqui é a Gabriella da Lamounier Benefícios. Recebi sua solicitação (${data.origin}) pelo nosso portal e estou entrando em contato para te ajudar!`
   );
   const waWebUrl = hasValidPhone
-    ? `https://web.whatsapp.com/send/?phone=${waNumber}&text=${waGreeting}&type=phone_number&app_absent=1`
+    ? `https://web.whatsapp.com/send?phone=${waNumber}&text=${waGreeting}`
     : '';
   const waAppUrl = hasValidPhone ? `https://wa.me/${waNumber}?text=${waGreeting}` : '';
 
