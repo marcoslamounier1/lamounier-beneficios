@@ -5,11 +5,14 @@ import { LinkedinIcon } from './LinkedinIcon';
 import { SITE_CONFIG, buildWhatsAppUrl } from '../data/siteConfig';
 import { submitLeadByEmail } from '../utils/leadSubmit';
 import { formatBrazilPhone, isValidBrazilPhone, isValidEmail } from '../utils/formatters';
+import { LocationSelector } from './LocationSelector';
 
 export function ContactSection() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [uf, setUf] = useState('DF');
+  const [city, setCity] = useState('Brasília (Plano Piloto)');
   const [subject, setSubject] = useState('Empresas & Indústrias (CNPJ)');
   const [message, setMessage] = useState('');
   const [submittedChannel, setSubmittedChannel] = useState<'email' | 'whatsapp' | null>(null);
@@ -19,10 +22,13 @@ export function ContactSection() {
   const [emailError, setEmailError] = useState('');
   const [sending, setSending] = useState(false);
 
+  const formattedLocation = city ? `${city}/${uf}` : uf;
+
   const formattedBody = [
     `Nome: ${name}`,
     `E-mail: ${email || 'Não informado'}`,
     `Telefone/WhatsApp: ${phone || 'Não informado'}`,
+    `Cidade/UF: ${formattedLocation}`,
     `Assunto: ${subject}`,
     '',
     `Mensagem:`,
@@ -51,6 +57,7 @@ export function ContactSection() {
       email,
       phone,
       details: {
+        'Cidade / UF': formattedLocation,
         Assunto: subject,
         Mensagem: message || 'Gostaria de agendar uma consultoria personalizada.',
       },
@@ -246,6 +253,15 @@ export function ContactSection() {
                   </select>
                 </div>
               </div>
+
+              <LocationSelector
+                uf={uf}
+                city={city}
+                onChange={(nextUf, nextCity) => {
+                  setUf(nextUf);
+                  setCity(nextCity);
+                }}
+              />
 
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-[#1C394C] mb-1.5">

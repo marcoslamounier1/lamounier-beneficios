@@ -17,6 +17,7 @@ import {
 import { buildWhatsAppUrl } from '../data/siteConfig';
 import { submitLeadByEmail } from '../utils/leadSubmit';
 import { formatBrazilPhone, isValidBrazilPhone, isValidEmail } from '../utils/formatters';
+import { LocationSelector } from './LocationSelector';
 
 type ProfileType =
   | 'Empresas & Indústrias (CNPJ)'
@@ -34,6 +35,7 @@ interface Answers {
   name: string;
   phone: string;
   email: string;
+  uf: string;
   city: string;
   notes: string;
 }
@@ -47,7 +49,8 @@ const INITIAL_ANSWERS: Answers = {
   name: '',
   phone: '',
   email: '',
-  city: 'Brasília/DF',
+  uf: 'DF',
+  city: 'Brasília (Plano Piloto)',
   notes: '',
 };
 
@@ -121,7 +124,7 @@ export function DiagnosticWizard() {
     if (step === 3) return Boolean(answers.goal && answers.coverage && answers.lives);
     const phoneOk = !answers.phone || isValidBrazilPhone(answers.phone);
     const emailOk = !answers.email || isValidEmail(answers.email);
-    return Boolean(answers.name.trim() && phoneOk && emailOk);
+    return Boolean(answers.name.trim() && answers.uf && answers.city && phoneOk && emailOk);
   };
 
   const getRecommendation = () => {
@@ -165,6 +168,8 @@ export function DiagnosticWizard() {
     };
   };
 
+  const formattedLocation = answers.city ? `${answers.city}/${answers.uf}` : answers.uf;
+
   const buildSummaryText = () => {
     return [
       `*Origem: Diagnostico Interativo (Portal)*`,
@@ -172,7 +177,7 @@ export function DiagnosticWizard() {
       `- Nome/Empresa: ${answers.name || 'Nao informado'}`,
       answers.phone ? `- WhatsApp: ${answers.phone}` : '',
       answers.email ? `- E-mail: ${answers.email}` : '',
-      `- Cidade/UF: ${answers.city || 'Nao informada'}`,
+      `- Cidade/UF: ${formattedLocation}`,
       `- Perfil: ${answers.profile}`,
       `- Situacao: ${answers.hasPlan}`,
       `- Objetivo: ${answers.goal}`,
@@ -204,7 +209,7 @@ export function DiagnosticWizard() {
       email: answers.email || undefined,
       phone: answers.phone || undefined,
       details: {
-        Cidade: answers.city || 'Não informada',
+        'Cidade / UF': formattedLocation,
         Perfil: answers.profile,
         SituacaoAtual: answers.hasPlan,
         Objetivo: answers.goal,
@@ -412,7 +417,7 @@ export function DiagnosticWizard() {
                 </p>
 
                 <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
+                  <div className="sm:col-span-2">
                     <label className="block text-xs font-semibold uppercase tracking-wider text-[#1C394C] mb-1.5">
                       Seu nome ou empresa *
                     </label>
@@ -456,16 +461,11 @@ export function DiagnosticWizard() {
                       <p className="mt-1 text-xs text-red-600">Informe um e-mail válido (ex.: nome@empresa.com.br).</p>
                     )}
                   </div>
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#1C394C] mb-1.5">
-                      Cidade / UF (Atendemos todo o Brasil)
-                    </label>
-                    <input
-                      type="text"
-                      value={answers.city}
-                      onChange={(e) => setAnswers({ ...answers, city: e.target.value })}
-                      placeholder="Ex.: Brasília/DF ou São Paulo/SP"
-                      className="w-full px-4 py-3 rounded-xl border border-[#CCCCCC] focus:border-[#0B1E2D] focus:outline-none text-sm"
+                  <div className="sm:col-span-2">
+                    <LocationSelector
+                      uf={answers.uf}
+                      city={answers.city}
+                      onChange={(uf, city) => setAnswers((prev) => ({ ...prev, uf, city }))}
                     />
                   </div>
                   <div className="sm:col-span-2">
