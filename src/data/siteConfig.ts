@@ -51,8 +51,8 @@ function isMobileDevice(): boolean {
 
 /**
  * No celular/tablet (ou forceApp=true) usa wa.me (abre direto na conversa no app com texto preenchido).
- * No computador usa o formato exato web.whatsapp.com/send/?...&type=phone_number&app_absent=0
- * (a barra "/" evita o redirect interno do WhatsApp Web que costuma apagar o parâmetro text).
+ * No computador usa web.whatsapp.com/send/?...&app_absent=1 para manter no WhatsApp Web no navegador
+ * sem forçar a abertura do aplicativo desktop (ideal para quem só usa Web).
  */
 export function buildWhatsAppUrl(message: string, forceApp = false): string {
   const cleanMsg = message.replace(/•/g, '-').replace(/→/g, '->').trim();
@@ -60,7 +60,7 @@ export function buildWhatsAppUrl(message: string, forceApp = false): string {
   if (forceApp || isMobileDevice()) {
     return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encoded}`;
   }
-  return `https://web.whatsapp.com/send/?phone=${SITE_CONFIG.whatsappNumber}&text=${encoded}&type=phone_number&app_absent=0`;
+  return `https://web.whatsapp.com/send/?phone=${SITE_CONFIG.whatsappNumber}&text=${encoded}&type=phone_number&app_absent=1`;
 }
 
 export function buildMailtoUrl(subject: string, body: string): string {
