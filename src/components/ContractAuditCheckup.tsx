@@ -48,6 +48,7 @@ const AUDIT_QUESTIONS: AuditQuestion[] = [
 
 export function ContractAuditCheckup() {
   const [selected, setSelected] = useState<Record<string, number>>({});
+  const [copiedAudit, setCopiedAudit] = useState(false);
 
   const answeredCount = Object.keys(selected).length;
   const allAnswered = answeredCount === AUDIT_QUESTIONS.length;
@@ -211,11 +212,38 @@ export function ContractAuditCheckup() {
                     href={buildWhatsAppUrl(whatsappAuditMessage())}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={() => {
+                      if (typeof navigator !== 'undefined' && navigator.clipboard) {
+                        navigator.clipboard.writeText(whatsappAuditMessage()).catch(() => {});
+                        setCopiedAudit(true);
+                        setTimeout(() => setCopiedAudit(false), 4000);
+                      }
+                    }}
                     className="mt-5 w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#C5A47E] hover:bg-[#b5936b] text-[#0B1E2D] font-bold text-sm transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" />
                     Agendar Auditoria com este Resultado
                   </a>
+                  {copiedAudit && (
+                    <p className="mt-3 text-center text-xs text-emerald-300">
+                      Resultado copiado! Se o WhatsApp abrir em branco, basta colar (Ctrl+V / Cmd+V).
+                    </p>
+                  )}
+                  <div className="mt-3 text-center">
+                    <a
+                      href={buildWhatsAppUrl(whatsappAuditMessage(), true)}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => {
+                        if (typeof navigator !== 'undefined' && navigator.clipboard) {
+                          navigator.clipboard.writeText(whatsappAuditMessage()).catch(() => {});
+                        }
+                      }}
+                      className="text-xs text-white/65 hover:text-[#C5A47E] underline"
+                    >
+                      Prefere abrir no aplicativo WhatsApp?
+                    </a>
+                  </div>
                 </div>
               ) : (
                 <div className="text-center py-4 px-4 rounded-xl bg-[#0B1E2D]/40 border border-dashed border-white/15 text-xs text-white/65">
