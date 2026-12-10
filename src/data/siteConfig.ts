@@ -50,14 +50,13 @@ function isMobileDevice(): boolean {
 }
 
 /**
- * No celular/tablet (ou forceApp=true) usa o formato oficial api.whatsapp.com/send com type=phone_number
- * (abre o app WhatsApp direto no celular e oferece abrir o app instalado no desktop).
- * No computador abre direto no WhatsApp Web (web.whatsapp.com).
+ * No celular/tablet (ou forceApp=true) usa wa.me (abre direto na conversa no app).
+ * No computador abre direto no WhatsApp Web (web.whatsapp.com/send).
  */
 export function buildWhatsAppUrl(message: string, forceApp = false): string {
   const encoded = encodeURIComponent(message);
   if (forceApp || isMobileDevice()) {
-    return `https://api.whatsapp.com/send/?phone=${SITE_CONFIG.whatsappNumber}&text=${encoded}&type=phone_number&app_absent=0`;
+    return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encoded}`;
   }
   return `https://web.whatsapp.com/send?phone=${SITE_CONFIG.whatsappNumber}&text=${encoded}`;
 }
