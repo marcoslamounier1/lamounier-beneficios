@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Building2,
   CheckCircle2,
+  Copy,
   Factory,
   Loader2,
   Mail,
@@ -110,6 +111,7 @@ export function DiagnosticWizard() {
   const [answers, setAnswers] = useState<Answers>(INITIAL_ANSWERS);
   const [sendingEmail, setSendingEmail] = useState(false);
   const [emailFeedback, setEmailFeedback] = useState<{ ok: boolean; text: string } | null>(null);
+  const [copiedSummary, setCopiedSummary] = useState(false);
 
   const totalSteps = 4;
 
@@ -165,21 +167,28 @@ export function DiagnosticWizard() {
 
   const buildSummaryText = () => {
     return [
-      `Olá Gabriella! Fiz o Diagnóstico Interativo na Lamounier Benefícios:`,
-      ``,
-      `• Nome / Empresa: ${answers.name || 'Não informado'}`,
-      answers.phone ? `• WhatsApp / Telefone: ${answers.phone}` : '',
-      answers.email ? `• E-mail: ${answers.email}` : '',
-      `• Cidade/UF: ${answers.city || 'Não informada'}`,
-      `• Perfil: ${answers.profile}`,
-      `• Situação atual: ${answers.hasPlan}`,
-      `• Principal objetivo: ${answers.goal}`,
-      `• Abrangência desejada: ${answers.coverage}`,
-      `• Quantidade de vidas: ${answers.lives}`,
-      answers.notes ? `• Observações: ${answers.notes}` : '',
+      `Ola Gabriella! Fiz o Diagnostico na Lamounier Beneficios:`,
+      `- Nome/Empresa: ${answers.name || 'Nao informado'}`,
+      answers.phone ? `- WhatsApp: ${answers.phone}` : '',
+      answers.email ? `- E-mail: ${answers.email}` : '',
+      `- Cidade/UF: ${answers.city || 'Nao informada'}`,
+      `- Perfil: ${answers.profile}`,
+      `- Situacao: ${answers.hasPlan}`,
+      `- Objetivo: ${answers.goal}`,
+      `- Abrangencia: ${answers.coverage}`,
+      `- Vidas: ${answers.lives}`,
+      answers.notes ? `- Obs: ${answers.notes}` : '',
     ]
       .filter(Boolean)
       .join('\n');
+  };
+
+  const handleCopySummary = () => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(buildSummaryText()).catch(() => {});
+      setCopiedSummary(true);
+      setTimeout(() => setCopiedSummary(false), 4000);
+    }
   };
 
   const recommendation = getRecommendation();
@@ -527,6 +536,7 @@ export function DiagnosticWizard() {
                     href={buildWhatsAppUrl(buildSummaryText())}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={handleCopySummary}
                     className="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-[#0B1E2D] hover:bg-[#1C394C] text-white font-semibold text-sm transition-colors shadow-lg"
                   >
                     <MessageCircle className="w-4 h-4 text-[#C5A47E]" />
@@ -543,20 +553,36 @@ export function DiagnosticWizard() {
                   </button>
                 </div>
 
+                {copiedSummary && (
+                  <p className="text-center text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg py-2 px-3">
+                    Resumo copiado automaticamente! Se o WhatsApp abrir em branco, basta colar (Ctrl+V / Cmd+V).
+                  </p>
+                )}
+
                 <div className="flex flex-wrap items-center justify-center gap-5 pt-2">
                   <a
                     href={buildWhatsAppUrl(buildSummaryText(), true)}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={handleCopySummary}
                     className="text-xs text-[#1C394C]/70 hover:text-[#0B1E2D] underline"
                   >
                     Prefere abrir no aplicativo WhatsApp?
                   </a>
                   <button
                     type="button"
+                    onClick={handleCopySummary}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1C394C]/70 hover:text-[#0B1E2D] cursor-pointer"
+                  >
+                    <Copy className="w-3.5 h-3.5" />
+                    Copiar resumo
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => {
                       setAnswers(INITIAL_ANSWERS);
                       setEmailFeedback(null);
+                      setCopiedSummary(false);
                       setStep(1);
                     }}
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1C394C]/70 hover:text-[#0B1E2D] cursor-pointer"

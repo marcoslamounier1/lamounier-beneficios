@@ -70,10 +70,16 @@ export function ContactSection() {
   };
 
   const handleWhatsAppSend = () => {
+    const fullText = `Ola Gabriella! Vim pelo portal Lamounier Beneficios.\n${formattedBody}`;
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(fullText).catch(() => {});
+    }
     setSubmittedChannel('whatsapp');
     setFeedbackOk(true);
-    setFeedbackMsg('Abrimos seu atendimento pré-preenchido no WhatsApp!');
-    const url = buildWhatsAppUrl(`Olá Gabriella! Vim pelo portal Lamounier Benefícios.\n\n${formattedBody}`);
+    setFeedbackMsg(
+      'Abrimos seu atendimento no WhatsApp (e copiamos a mensagem automaticamente — se abrir em branco, basta colar com Ctrl+V / Cmd+V).'
+    );
+    const url = buildWhatsAppUrl(fullText);
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 

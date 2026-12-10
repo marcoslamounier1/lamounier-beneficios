@@ -91,15 +91,13 @@ export function ContractAuditCheckup() {
   const whatsappAuditMessage = () => {
     const lines = AUDIT_QUESTIONS.map((q) => {
       const idx = selected[q.id];
-      return `• ${q.question} -> ${idx !== undefined ? q.options[idx].label : '-'}`;
+      return `- ${q.question} Resp: ${idx !== undefined ? q.options[idx].label : '-'}`;
     });
     return [
-      'Olá Gabriella! Fiz o Check-up de Auditoria de Contrato no portal:',
-      '',
-      `Resultado: ${status.level} (Pontuação de risco: ${totalScore}/8)`,
+      'Ola Gabriella! Fiz o Check-up de Auditoria de Contrato na Lamounier Beneficios:',
+      `Resultado: ${status.level} (${totalScore}/8)`,
       ...lines,
-      '',
-      'Gostaria de saber como funciona a Auditoria de Contrato para minha empresa.',
+      'Gostaria de saber como funciona a Auditoria de Contrato.',
     ].join('\n');
   };
 
