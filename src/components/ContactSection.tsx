@@ -45,8 +45,8 @@ export function ContactSection() {
     setSubmittedChannel(null);
 
     const res = await submitLeadByEmail({
-      origin: 'Contato',
-      subject: `[Lamounier Benefícios] ${subject} — ${name}`,
+      origin: 'Solicitar Contato',
+      subject: `[SOLICITAR CONTATO] Lamounier Benefícios — ${name} (${subject})`,
       name,
       email,
       phone,
@@ -70,7 +70,7 @@ export function ContactSection() {
   };
 
   const handleWhatsAppSend = () => {
-    const fullText = `Ola Gabriella! Vim pelo portal Lamounier Beneficios.\n${formattedBody}`;
+    const fullText = `*Origem: Solicitar Consultoria (Pagina Contato)*\nOla Gabriella! Vim pelo portal Lamounier Beneficios.\n${formattedBody}`;
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
       navigator.clipboard.writeText(fullText).catch(() => {});
     }

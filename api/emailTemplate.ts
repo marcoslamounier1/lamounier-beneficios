@@ -29,6 +29,7 @@ export function buildLeadEmailHtml(data: LeadEmailData): string {
   const waAppUrl = hasValidPhone ? `https://wa.me/${waNumber}?text=${waGreeting}` : '';
 
   const rows: { label: string; value: string }[] = [
+    { label: 'Canal / Origem no Portal', value: data.origin },
     { label: 'Nome / Empresa', value: data.name || 'Não informado' },
     { label: 'WhatsApp / Telefone', value: data.phone || 'Não informado' },
     { label: 'E-mail', value: data.email || 'Não informado' },
@@ -89,11 +90,11 @@ export function buildLeadEmailHtml(data: LeadEmailData): string {
           <!-- Intro & Badge -->
           <tr>
             <td style="padding: 28px 32px 12px 32px;">
-              <span style="display: inline-block; padding: 6px 14px; border-radius: 999px; background-color: #F4EFE8; color: #8A6B46; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;">
-                ${escapeHtml(data.origin)}
+              <span style="display: inline-block; padding: 7px 14px; border-radius: 999px; background-color: #0B1E2D; color: #C5A47E; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;">
+                Canal de Origem: ${escapeHtml(data.origin)}
               </span>
               <h1 style="margin: 14px 0 8px 0; font-family: Georgia, 'Times New Roman', serif; font-size: 24px; font-weight: 600; color: #0B1E2D; line-height: 1.25;">
-                Nova solicitação recebida pelo portal
+                Novo lead via ${escapeHtml(data.origin)}
               </h1>
               <p style="margin: 0; font-size: 13px; color: #4A6070; line-height: 1.5;">
                 Recebido em ${escapeHtml(receivedAt)} (horário de Brasília). Confira abaixo os dados já triados do cliente:

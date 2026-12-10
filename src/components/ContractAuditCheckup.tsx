@@ -94,6 +94,7 @@ export function ContractAuditCheckup() {
       return `- ${q.question} Resp: ${idx !== undefined ? q.options[idx].label : '-'}`;
     });
     return [
+      '*Origem: Termometro de Auditoria de Contrato (Portal)*',
       'Ola Gabriella! Fiz o Check-up de Auditoria de Contrato na Lamounier Beneficios:',
       `Resultado: ${status.level} (${totalScore}/8)`,
       ...lines,

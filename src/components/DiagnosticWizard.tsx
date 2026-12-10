@@ -167,6 +167,7 @@ export function DiagnosticWizard() {
 
   const buildSummaryText = () => {
     return [
+      `*Origem: Diagnostico Interativo (Portal)*`,
       `Ola Gabriella! Fiz o Diagnostico na Lamounier Beneficios:`,
       `- Nome/Empresa: ${answers.name || 'Nao informado'}`,
       answers.phone ? `- WhatsApp: ${answers.phone}` : '',
@@ -198,7 +199,7 @@ export function DiagnosticWizard() {
     setEmailFeedback(null);
     const res = await submitLeadByEmail({
       origin: 'Diagnóstico Interativo',
-      subject: `[Lamounier Benefícios] Diagnóstico — ${answers.name} (${answers.profile})`,
+      subject: `[DIAGNÓSTICO] Lamounier Benefícios — ${answers.name} (${answers.profile})`,
       name: answers.name,
       email: answers.email || undefined,
       phone: answers.phone || undefined,
