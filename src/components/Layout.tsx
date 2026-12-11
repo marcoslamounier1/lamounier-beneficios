@@ -4,6 +4,7 @@ import { Menu, MessageCircle, X } from 'lucide-react';
 import { SITE_CONFIG, buildWhatsAppUrl } from '../data/siteConfig';
 import { InstagramIcon } from './InstagramIcon';
 import { LinkedinIcon } from './LinkedinIcon';
+import { PromoPopup } from './PromoPopup';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Início', end: true },
@@ -233,6 +234,9 @@ export function Layout({ children }: { children: ReactNode }) {
         <MessageCircle className="w-4 h-4 text-[#C5A47E]" />
         <span className="text-xs font-semibold hidden sm:inline">Consultoria no WhatsApp</span>
       </a>
+
+      {/* Promo Popup */}
+      <PromoPopup />
     </div>
   );
 }

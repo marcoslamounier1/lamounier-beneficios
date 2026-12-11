@@ -39,6 +39,19 @@ export const SITE_CONFIG = {
   },
 };
 
+export const PROMO_POPUP = {
+  active: true,
+  id: 'campanha-planos-saude-2026-12',
+  image: '/images/promo-popup.jpeg',
+  alt: 'Planos de Saúde — Mais cuidado hoje, mais tranquilidade sempre. Solicite uma cotação com Gabriella Lamounier.',
+  delayMs: 1200,
+  ctaLabel: 'Solicitar cotação no WhatsApp',
+  whatsappMessage:
+    '*Origem: Pop-up Destaque (Portal)*\nOla Gabriella! Vi o destaque de Planos de Saude no portal Lamounier Beneficios e gostaria de solicitar uma cotacao personalizada.',
+  secondaryLabel: 'Fazer Diagnóstico Rápido',
+  secondaryRoute: '/diagnostico',
+};
+
 function isMobileDevice(): boolean {
   if (typeof navigator === 'undefined') return false;
   const uaMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
