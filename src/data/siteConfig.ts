@@ -42,14 +42,25 @@ export const SITE_CONFIG = {
 export const PROMO_POPUP = {
   active: true,
   id: 'campanha-planos-saude-2026-12',
+  badge: 'Campanha em Destaque',
+  title: 'Planos de Saúde: mais cuidado hoje, mais tranquilidade sempre',
+  subtitle:
+    'Condições especiais para planos individuais, familiares, MEIs e empresariais com ampla rede de hospitais de referência, especialistas e atendimento personalizado.',
+  highlights: [
+    'Planos para todas as idades (individual, familiar, sênior 49+ e CNPJ/MEI)',
+    'Consultas com especialistas, exames ágeis e hospitais de referência',
+    'Análise imparcial entre as melhores operadoras regionais e nacionais',
+    'Atendimento humanizado do diagnóstico ao pós-venda',
+  ],
   image: '/images/promo-popup.jpeg',
   alt: 'Planos de Saúde — Mais cuidado hoje, mais tranquilidade sempre. Solicite uma cotação com Gabriella Lamounier.',
   delayMs: 1200,
   ctaLabel: 'Solicitar cotação no WhatsApp',
   whatsappMessage:
-    '*Origem: Pop-up Destaque (Portal)*\nOla Gabriella! Vi o destaque de Planos de Saude no portal Lamounier Beneficios e gostaria de solicitar uma cotacao personalizada.',
-  secondaryLabel: 'Fazer Diagnóstico Rápido',
-  secondaryRoute: '/diagnostico',
+    'Origem: Pop-up Destaque Portal - Ola Gabriella! Vi a campanha de Planos de Saude no portal Lamounier Beneficios e gostaria de solicitar uma cotacao.',
+  articleId: 'campanha-planos-saude-destaque',
+  secondaryLabel: 'Ver detalhes da campanha',
+  secondaryRoute: '/noticias?artigo=campanha-planos-saude-destaque',
 };
 
 function isMobileDevice(): boolean {
@@ -303,6 +314,31 @@ export const FREQUENT_QUESTIONS = [
 
 export const ARTICLES: Article[] = [
   {
+    id: 'campanha-planos-saude-destaque',
+    title: 'Campanha em Destaque: encontre o plano de saúde ideal para você, sua família ou empresa',
+    subtitle:
+      'Entenda como funciona nossa consultoria especial para contratar ou trocar de plano com ampla rede de hospitais, exames ágeis e acompanhamento personalizado.',
+    category: 'Dicas da Gabi',
+    readTime: '2 min de leitura',
+    date: 'Campanha Ativa',
+    featured: true,
+    summary:
+      'Proteção para o seu hoje e o seu amanhã: mapeamos as melhores condições em operadoras regionais e nacionais para planos individuais, familiares, sênior 49+, MEIs e empresas.',
+    keyTakeaways: [
+      'Planos para todas as idades com diferentes opções de cobertura (regional e nacional).',
+      'Acesso a consultas com especialistas, exames e diagnósticos com agilidade e hospitais de referência.',
+      'Estudo comparativo gratuito entre nossas 26 operadoras, seguradoras e administradoras parceiras.',
+      'Orientação completa sobre aproveitamento ou redução de carências antes da assinatura.',
+    ],
+    body: [
+      'Escolher um plano de saúde vai muito além de comparar o valor da primeira mensalidade. É fundamental garantir que os hospitais de referência, laboratórios e especialistas que você e sua família (ou sua equipe) realmente precisam estejam cobertos — sem pagar por excessos nem cair em pegadinhas contratuais.',
+      'Nesta campanha especial da Lamounier Benefícios, realizamos um estudo consultivo personalizado avaliando seu perfil completo: planos individuais, familiares, linha sênior 49+, MEIs e planos corporativos para empresas e indústrias.',
+      'Para quem já possui plano ativo, também analisamos seu contrato atual, regras de portabilidade da ANS e possíveis janelas de redução de carências. Clique abaixo para solicitar sua cotação direta pelo WhatsApp ou faça nosso Diagnóstico Interativo em 1 minuto.',
+    ],
+    ctaText: 'Solicitar cotação desta campanha no WhatsApp',
+    whatsappTopic: 'Campanha em Destaque - Cotacao de Plano de Saude',
+  },
+  {
     id: 'reajuste-auditoria-contrato',
     title: 'Reajuste anual acima do esperado? Como revisar valores e negociar com base no contrato atual',
     subtitle:
@@ -310,7 +346,7 @@ export const ARTICLES: Article[] = [
     category: 'Reajustes',
     readTime: '4 min de leitura',
     date: 'Especial Reajustes',
-    featured: true,
+    featured: false,
     summary:
       'Receber a carta de reajuste anual não significa aceitar o primeiro percentual sem questionar. A partir do contrato atual, avaliamos valores, perfil de uso e alternativas de mercado para renegociar com segurança.',
     keyTakeaways: [

@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   ArrowUpRight,
   BookOpen,
@@ -27,9 +28,25 @@ const CATEGORIES: ('Todos' | Article['category'])[] = [
 ];
 
 export function NewsPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [activeCategory, setActiveCategory] = useState<'Todos' | Article['category']>('Todos');
   const [query, setQuery] = useState('');
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
+
+  useEffect(() => {
+    const articleId = searchParams.get('artigo');
+    if (!articleId) return;
+    const found = ARTICLES.find((a) => a.id === articleId);
+    if (found) setSelectedArticle(found);
+  }, [searchParams]);
+
+  const closeArticle = () => {
+    setSelectedArticle(null);
+    if (searchParams.has('artigo')) {
+      searchParams.delete('artigo');
+      setSearchParams(searchParams, { replace: true });
+    }
+  };
 
   const filtered = ARTICLES.filter((article) => {
     const matchesCat = activeCategory === 'Todos' || article.category === activeCategory;
@@ -243,7 +260,7 @@ export function NewsPage() {
       {selectedArticle && (
         <div
           className="fixed inset-0 z-50 bg-[#0B1E2D]/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
-          onClick={() => setSelectedArticle(null)}
+          onClick={closeArticle}
         >
           <div
             className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#CCCCCC]"
@@ -258,7 +275,7 @@ export function NewsPage() {
               </div>
               <button
                 type="button"
-                onClick={() => setSelectedArticle(null)}
+                onClick={closeArticle}
                 aria-label="Fechar artigo"
                 className="p-1.5 rounded-lg hover:bg-white/10 text-white/80 hover:text-white cursor-pointer"
               >

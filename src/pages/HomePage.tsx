@@ -14,7 +14,14 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { ARTICLES, type Article, OPERATORS, SITE_CONFIG, buildWhatsAppUrl } from '../data/siteConfig';
+import {
+  ARTICLES,
+  type Article,
+  OPERATORS,
+  PROMO_POPUP,
+  SITE_CONFIG,
+  buildWhatsAppUrl,
+} from '../data/siteConfig';
 
 export function HomePage() {
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
@@ -162,6 +169,70 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 2.5 ACTIVE CAMPAIGN HIGHLIGHT BANNER */}
+      {PROMO_POPUP.active && (
+        <section className="py-12 bg-[#f8f9fa] border-b border-[#0B1E2D]/8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="bg-white rounded-2xl border border-[#C5A47E]/45 shadow-[0_18px_45px_-20px_rgba(11,30,45,0.18)] overflow-hidden grid lg:grid-cols-12 items-center">
+              <Link
+                to={PROMO_POPUP.secondaryRoute}
+                className="lg:col-span-4 bg-[#0B1E2D] h-full flex items-center justify-center overflow-hidden"
+              >
+                <img
+                  src={PROMO_POPUP.image}
+                  alt={PROMO_POPUP.alt}
+                  className="w-full max-h-[360px] lg:max-h-[400px] object-contain sm:object-cover transition-transform duration-300 hover:scale-[1.02]"
+                />
+              </Link>
+
+              <div className="lg:col-span-8 p-7 sm:p-10">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B1E2D] text-[#C5A47E] text-[11px] font-bold uppercase tracking-widest">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  {PROMO_POPUP.badge}
+                </span>
+
+                <h2 className="mt-4 text-3xl sm:text-4xl font-semibold text-[#0B1E2D] leading-tight">
+                  {PROMO_POPUP.title}
+                </h2>
+                <p className="mt-3 text-sm sm:text-base text-[#1C394C]/80 leading-relaxed">
+                  {PROMO_POPUP.subtitle}
+                </p>
+
+                <ul className="mt-5 grid sm:grid-cols-2 gap-2.5">
+                  {PROMO_POPUP.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-xs sm:text-sm text-[#0B1E2D]/85">
+                      <CheckCircle2 className="w-4 h-4 text-[#C5A47E] shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-7 flex flex-col sm:flex-row gap-3">
+                  <a
+                    href={buildWhatsAppUrl(
+                      'Origem: Banner Campanha Home - Ola Gabriella! Vi a campanha de Planos de Saude em destaque na pagina inicial e gostaria de uma cotacao.'
+                    )}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#0B1E2D] hover:bg-[#1C394C] text-white text-sm font-semibold transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4 text-[#C5A47E]" />
+                    {PROMO_POPUP.ctaLabel}
+                  </a>
+                  <Link
+                    to={PROMO_POPUP.secondaryRoute}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-[#0B1E2D]/20 hover:border-[#0B1E2D] text-[#0B1E2D] text-sm font-semibold transition-colors"
+                  >
+                    <BookOpen className="w-4 h-4 text-[#1C394C]" />
+                    {PROMO_POPUP.secondaryLabel}
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 3. TWO FEATURED INTERACTIVE TOOLS (SHORTCUTS) */}
       <section className="py-16 bg-[#EFEFEF]">

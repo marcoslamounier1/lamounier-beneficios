@@ -39,6 +39,14 @@ export function PromoPopup() {
     }
   };
 
+  const handleWhatsAppClick = () => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(PROMO_POPUP.whatsappMessage).catch(() => {});
+    }
+    // Aguarda um instante antes de fechar para não desmontar o <a> durante a navegação externa
+    window.setTimeout(handleClose, 250);
+  };
+
   if (!open) return null;
 
   const waUrl = buildWhatsAppUrl(PROMO_POPUP.whatsappMessage);
@@ -65,20 +73,19 @@ export function PromoPopup() {
           <X className="w-4 h-4" />
         </button>
 
-        {/* Clickable Artwork */}
-        <a
-          href={waUrl}
-          target="_blank"
-          rel="noreferrer"
+        {/* Clickable Artwork -> opens campaign details */}
+        <Link
+          to={PROMO_POPUP.secondaryRoute}
           onClick={handleClose}
           className="block overflow-hidden bg-[#0B1E2D] flex-1 min-h-0"
+          title="Ver detalhes da campanha"
         >
           <img
             src={PROMO_POPUP.image}
             alt={PROMO_POPUP.alt}
             className="w-full h-full max-h-[72vh] object-contain sm:object-cover scale-[1.01] transition-transform duration-300 hover:scale-[1.025]"
           />
-        </a>
+        </Link>
 
         {/* Action Bar */}
         <div className="p-3.5 sm:p-4 bg-[#0B1E2D] border-t border-[#C5A47E]/30 flex flex-col sm:flex-row gap-2.5">
@@ -86,7 +93,7 @@ export function PromoPopup() {
             href={waUrl}
             target="_blank"
             rel="noreferrer"
-            onClick={handleClose}
+            onClick={handleWhatsAppClick}
             className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#C5A47E] hover:bg-[#b5936b] text-[#0B1E2D] text-xs sm:text-sm font-bold transition-colors text-center"
           >
             <MessageCircle className="w-4 h-4 shrink-0" />
