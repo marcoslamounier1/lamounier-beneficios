@@ -177,12 +177,12 @@ export function HomePage() {
             <div className="bg-white rounded-2xl border border-[#C5A47E]/45 shadow-[0_18px_45px_-20px_rgba(11,30,45,0.18)] overflow-hidden grid lg:grid-cols-12 items-center">
               <Link
                 to={PROMO_POPUP.secondaryRoute}
-                className="lg:col-span-4 bg-[#0B1E2D] h-full flex items-center justify-center overflow-hidden"
+                className="lg:col-span-4 bg-[#0B1E2D] p-4 sm:p-5 h-full flex items-center justify-center overflow-hidden"
               >
                 <img
                   src={PROMO_POPUP.image}
                   alt={PROMO_POPUP.alt}
-                  className="w-full max-h-[360px] lg:max-h-[400px] object-contain sm:object-cover transition-transform duration-300 hover:scale-[1.02]"
+                  className="w-full max-w-[320px] lg:max-w-full max-h-[460px] object-contain rounded-xl shadow-lg transition-transform duration-300 hover:scale-[1.015]"
                 />
               </Link>
 

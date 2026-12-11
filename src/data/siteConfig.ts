@@ -54,7 +54,7 @@ export const PROMO_POPUP = {
   ],
   image: '/images/promo-popup.jpeg',
   alt: 'Planos de Saúde — Mais cuidado hoje, mais tranquilidade sempre. Solicite uma cotação com Gabriella Lamounier.',
-  delayMs: 1200,
+  delayMs: 250,
   ctaLabel: 'Solicitar cotação no WhatsApp',
   whatsappMessage:
     'Origem: Pop-up Destaque Portal - Ola Gabriella! Vi a campanha de Planos de Saude no portal Lamounier Beneficios e gostaria de solicitar uma cotacao.',

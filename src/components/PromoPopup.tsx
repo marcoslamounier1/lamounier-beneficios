@@ -77,13 +77,15 @@ export function PromoPopup() {
         <Link
           to={PROMO_POPUP.secondaryRoute}
           onClick={handleClose}
-          className="block overflow-hidden bg-[#0B1E2D] flex-1 min-h-0"
+          className="block overflow-hidden bg-[#0B1E2D] flex-1 min-h-0 flex items-center justify-center"
           title="Ver detalhes da campanha"
         >
           <img
             src={PROMO_POPUP.image}
             alt={PROMO_POPUP.alt}
-            className="w-full h-full max-h-[72vh] object-contain sm:object-cover scale-[1.01] transition-transform duration-300 hover:scale-[1.025]"
+            fetchPriority="high"
+            decoding="async"
+            className="w-full h-auto max-h-[74vh] object-contain transition-transform duration-300 hover:scale-[1.015]"
           />
         </Link>
 
