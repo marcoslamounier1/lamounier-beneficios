@@ -561,15 +561,6 @@ export function DiagnosticWizard() {
                 )}
 
                 <div className="flex flex-wrap items-center justify-center gap-5 pt-2">
-                  <a
-                    href={buildWhatsAppUrl(buildSummaryText(), true)}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={handleCopySummary}
-                    className="text-xs text-[#1C394C]/70 hover:text-[#0B1E2D] underline"
-                  >
-                    Prefere abrir no aplicativo WhatsApp?
-                  </a>
                   <button
                     type="button"
                     onClick={handleCopySummary}

@@ -226,24 +226,9 @@ export function ContractAuditCheckup() {
                   </a>
                   {copiedAudit && (
                     <p className="mt-3 text-center text-xs text-emerald-300">
-                      Resultado copiado! Se o WhatsApp abrir em branco, basta colar (Ctrl+V / Cmd+V).
+                      Resultado copiado! Se precisar, basta colar (Ctrl+V / Cmd+V).
                     </p>
                   )}
-                  <div className="mt-3 text-center">
-                    <a
-                      href={buildWhatsAppUrl(whatsappAuditMessage(), true)}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={() => {
-                        if (typeof navigator !== 'undefined' && navigator.clipboard) {
-                          navigator.clipboard.writeText(whatsappAuditMessage()).catch(() => {});
-                        }
-                      }}
-                      className="text-xs text-white/65 hover:text-[#C5A47E] underline"
-                    >
-                      Prefere abrir no aplicativo WhatsApp?
-                    </a>
-                  </div>
                 </div>
               ) : (
                 <div className="text-center py-4 px-4 rounded-xl bg-[#0B1E2D]/40 border border-dashed border-white/15 text-xs text-white/65">

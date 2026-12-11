@@ -63,28 +63,14 @@ export const PROMO_POPUP = {
   secondaryRoute: '/noticias?artigo=campanha-planos-saude-destaque',
 };
 
-function isMobileDevice(): boolean {
-  if (typeof navigator === 'undefined') return false;
-  const uaMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-  const touchTablet =
-    typeof window !== 'undefined' &&
-    navigator.maxTouchPoints > 1 &&
-    window.innerWidth <= 1024;
-  return uaMobile || touchTablet;
-}
-
 /**
- * No celular/tablet (ou forceApp=true) usa wa.me (abre direto na conversa no app com texto preenchido).
- * No computador usa exatamente web.whatsapp.com/send?phone=...&text=... (sem barra extra após /send,
- * pois o roteador do WhatsApp Web só lê phone e text na rota exata /send).
+ * Usa o link universal oficial wa.me:
+ * - No celular abre direto na conversa no App do WhatsApp com o texto preenchido.
+ * - No computador oferece App ou WhatsApp Web garantindo sempre a abertura da conversa + mensagem.
  */
-export function buildWhatsAppUrl(message: string, forceApp = false): string {
+export function buildWhatsAppUrl(message: string): string {
   const cleanMsg = message.replace(/•/g, '-').replace(/→/g, '->').replace(/"/g, '').trim();
-  const encoded = encodeURIComponent(cleanMsg);
-  if (forceApp || isMobileDevice()) {
-    return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encoded}`;
-  }
-  return `https://web.whatsapp.com/send?phone=${SITE_CONFIG.whatsappNumber}&text=${encoded}`;
+  return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(cleanMsg)}`;
 }
 
 export function buildMailtoUrl(subject: string, body: string): string {
