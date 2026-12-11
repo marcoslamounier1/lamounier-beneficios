@@ -114,7 +114,7 @@ export const OPERATORS: PartnerItem[] = [
     logo: '/operators/seguros-unimed.png',
     logoClass: 'max-h-9',
     scope: 'Nacional',
-    highlight: 'Força do sistema cooperativo médico com abrangência nacional para empresas e famílias.',
+    highlight: 'Força do sistema cooperativo médico com abrangência nacional para empresas, planos individuais/adesão e famílias.',
     featuredOnHome: true,
   },
   {
@@ -138,7 +138,7 @@ export const OPERATORS: PartnerItem[] = [
     logo: '/operators/quallity.png',
     logoClass: 'max-h-10',
     scope: 'Regional DF',
-    highlight: 'Solução regional consolidada com excelente custo-benefício em Brasília e entorno.',
+    highlight: 'Solução regional consolidada em Brasília e entorno com planos individuais, familiares e empresariais de excelente custo-benefício.',
     featuredOnHome: true,
   },
   {
@@ -162,7 +162,7 @@ export const OPERATORS: PartnerItem[] = [
     logo: '/operators/hapvida.png',
     logoClass: 'max-h-7',
     scope: 'Nacional e Regional',
-    highlight: 'Excelente competitividade de custo para empresas, indústrias e grandes volumes de vidas.',
+    highlight: 'Excelente competitividade de custo para planos individuais, familiares, empresas e grandes volumes de vidas.',
     featuredOnHome: true,
   },
   {
@@ -317,7 +317,7 @@ export const ARTICLES: Article[] = [
     id: 'existe-plano-sem-carencia',
     title: 'Existe plano de saúde sem carência? O que dizem as normativas da ANS e o mercado',
     subtitle:
-      'Entenda quando é possível zerar ou reduzir prazos de carência de forma legítima — tanto para empresas e indústrias quanto para famílias e MEIs.',
+      'Entenda quando é possível zerar ou reduzir prazos de carência de forma legítima — tanto para empresas e indústrias quanto para planos individuais, familiares e MEIs.',
     category: 'Normativas ANS',
     readTime: '3 min de leitura',
     date: 'Normativas ANS',
@@ -330,7 +330,7 @@ export const ARTICLES: Article[] = [
     ],
     body: [
       'Uma das perguntas que mais recebo diariamente é: "Gabriella, existe algum plano de saúde totalmente sem carência?". A resposta honesta depende do seu perfil de contratação e do que estabelecem as normativas da ANS.',
-      'Em contratos empresariais com 30 ou mais vidas, a própria normativa da ANS garante isenção de carências (inclusive para parto e doenças preexistentes quando aderido no prazo regulamentar). Já em PMEs menores, MEIs e planos familiares, quem já tem um plano anterior ativo pode aproveitar as carências cumpridas via portabilidade ou compra de carência.',
+      'Em contratos empresariais com 30 ou mais vidas, a própria normativa da ANS garante isenção de carências (inclusive para parto e doenças preexistentes quando aderido no prazo regulamentar). Já em PMEs menores, MEIs, planos individuais e familiares, quem já tem um plano anterior ativo pode aproveitar as carências cumpridas via portabilidade ou compra de carência.',
       'Cuidado com promessas genéricas de "carência zero para tudo" sem analisar o contrato: sempre validamos por escrito na proposta quais prazos serão reduzidos ou isentos antes da assinatura.',
     ],
     ctaText: 'Verificar regras de carência para o meu caso',

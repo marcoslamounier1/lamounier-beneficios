@@ -103,7 +103,7 @@ export function NewsPage() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Buscar tema (ex.: MEI, ANS, reajuste)..."
+                placeholder="Buscar tema (ex.: individual, MEI, ANS, reajuste)..."
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#CCCCCC] focus:border-[#0B1E2D] focus:outline-none text-xs sm:text-sm"
               />
             </div>

@@ -13,7 +13,7 @@ export function ContactPage() {
             Solicite sua consultoria
           </h1>
           <p className="mt-3 text-sm sm:text-base text-white/75 max-w-2xl">
-            Atendimento direto pelo WhatsApp ou por e-mail para estudos empresariais, auditoria de contratos e planos familiares.
+            Atendimento direto pelo WhatsApp ou por e-mail para estudos empresariais, auditoria de contratos, planos individuais, familiares e sênior.
           </p>
         </div>
       </section>

@@ -34,7 +34,7 @@ export function HomePage() {
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/8 border border-white/15 text-xs font-medium tracking-wider uppercase text-[#C5A47E] mb-6">
                 <Sparkles className="w-3.5 h-3.5" />
-                {SITE_CONFIG.portalBrand} • Empresas, Indústrias & MEIs
+                {SITE_CONFIG.portalBrand} • Empresas, MEIs, Individuais & Famílias
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] tracking-tight">
@@ -107,7 +107,7 @@ export function HomePage() {
                       {SITE_CONFIG.consultantName}
                     </div>
                     <div className="text-xs text-[#C5A47E] tracking-wide uppercase mt-0.5">
-                      Consultoria Empresarial & Saúde Suplementar
+                      Consultoria Empresarial, Individual & Familiar
                     </div>
                   </div>
                 </div>
@@ -305,7 +305,7 @@ export function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="text-center lg:text-left">
             <h2 className="text-3xl sm:text-4xl font-semibold">
-              Quer conversar diretamente sobre seu plano ou contrato?
+              Quer conversar sobre seu plano individual, familiar ou empresarial?
             </h2>
             <p className="mt-2 text-sm text-white/80">
               Atendimento consultivo direto com a Gabriella Lamounier por WhatsApp ou e-mail.

@@ -103,7 +103,7 @@ export function ContactSection() {
               Vamos estruturar a melhor solução para você ou sua empresa
             </h2>
             <p className="mt-4 text-sm text-white/75 leading-relaxed">
-              Escolha o canal que preferir: atendimento ágil pelo WhatsApp ou solicitação formal por e-mail para estudos empresariais e auditorias.
+              Escolha o canal que preferir: atendimento ágil pelo WhatsApp ou solicitação formal por e-mail para planos individuais, familiares, estudos empresariais e auditorias.
             </p>
 
             <div className="mt-8 space-y-5">
@@ -271,7 +271,7 @@ export function ContactSection() {
                   rows={4}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Conte brevemente sobre sua empresa, número de vidas, operadora atual ou dúvida..."
+                  placeholder="Conte brevemente se busca plano individual, familiar ou empresarial, número de vidas, operadora atual ou dúvida..."
                   className="w-full px-4 py-3 rounded-xl border border-[#CCCCCC] focus:border-[#0B1E2D] focus:outline-none text-sm resize-none"
                 />
               </div>

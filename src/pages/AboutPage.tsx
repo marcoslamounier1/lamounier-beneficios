@@ -16,7 +16,7 @@ export function AboutPage() {
             {SITE_CONFIG.consultantName}
           </h1>
           <p className="mt-4 text-sm sm:text-base text-white/75 max-w-2xl leading-relaxed">
-            Consultoria exclusiva, transparente e técnica em seguros e saúde suplementar — conectando empresas e famílias às melhores decisões de cobertura e custo.
+            Consultoria exclusiva, transparente e técnica em seguros e saúde suplementar — conectando empresas, indústrias, MEIs, planos individuais e famílias às melhores decisões de cobertura e custo.
           </p>
         </div>
       </section>
@@ -60,10 +60,10 @@ export function AboutPage() {
                 Gestão comercial aliada ao cuidado humano
               </h2>
               <p className="mt-5 text-sm sm:text-base text-[#1C394C]/85 leading-relaxed">
-                Formada em <strong>Processos Gerenciais com foco em Gestão Comercial</strong>, atuo há <strong>6 anos</strong> no ramo de seguros e saúde suplementar, com foco especializado em <strong>empresas, indústrias e MEIs</strong>, cuidando direta e indiretamente de centenas de vidas em âmbito regional e nacional.
+                Formada em <strong>Processos Gerenciais com foco em Gestão Comercial</strong>, atuo há <strong>6 anos</strong> no ramo de seguros e saúde suplementar, atendendo <strong>empresas, indústrias, MEIs, planos individuais e famílias</strong>, cuidando direta e indiretamente de centenas de vidas em âmbito regional e nacional.
               </p>
               <p className="mt-4 text-sm sm:text-base text-[#1C394C]/85 leading-relaxed">
-                Minha missão é entregar, através de uma consultoria exclusiva e transparente, o melhor custo-benefício para empresas e qualidade real no atendimento para colaboradores e famílias — acompanhando cada etapa muito além da assinatura do contrato.
+                Minha missão é entregar, através de uma consultoria exclusiva e transparente, o melhor custo-benefício e qualidade real no atendimento para empresas, colaboradores, titulares de planos individuais e famílias — acompanhando cada etapa muito além da assinatura do contrato.
               </p>
 
               {/* Methodology 3 pillars */}
@@ -129,10 +129,10 @@ export function AboutPage() {
                   Consultoria Personalizada
                 </span>
                 <h3 className="mt-1.5 text-2xl sm:text-3xl font-semibold text-white">
-                  Quer uma análise imparcial para sua empresa ou família?
+                  Quer uma análise imparcial para você, sua família ou sua empresa?
                 </h3>
                 <p className="text-xs sm:text-sm text-white/75 mt-1.5 max-w-2xl">
-                  Atendimento regional e nacional com foco em empresas, indústrias, MEIs e planos familiares — do diagnóstico inicial ao acompanhamento de reajustes e pós-venda.
+                  Atendimento regional e nacional para empresas, indústrias, MEIs, planos individuais e familiares — do diagnóstico inicial ao acompanhamento de reajustes e pós-venda.
                 </p>
               </div>
               <Link

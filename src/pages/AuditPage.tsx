@@ -15,7 +15,7 @@ export function AuditPage() {
               Como funciona a Auditoria de Contrato na prática
             </h1>
             <p className="mt-3 text-sm sm:text-base text-[#1C394C]/80">
-              Ideal para empresas, indústrias e MEIs que já possuem plano ativo e querem revisar valores, reajustes e competitividade frente ao mercado.
+              Ideal para empresas, indústrias e MEIs — e também para titulares de planos individuais ou familiares que desejam revisar valores, reajustes e competitividade frente ao mercado.
             </p>
           </div>
 

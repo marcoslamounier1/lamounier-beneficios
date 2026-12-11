@@ -158,7 +158,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 />
               </Link>
               <p className="mt-3 text-xs sm:text-sm text-white/70 max-w-sm leading-relaxed">
-                <strong className="text-white">{SITE_CONFIG.portalBrand}</strong> — consultoria especializada para empresas, indústrias, MEIs e famílias em planos de saúde, auditoria de contratos e seguros.
+                <strong className="text-white">{SITE_CONFIG.portalBrand}</strong> — consultoria especializada em planos de saúde individuais, familiares, MEIs, empresas e indústrias, auditoria de contratos e seguros.
               </p>
             </div>
 
