@@ -22,6 +22,8 @@ export function QuickContactCard({ preselectedPlanType, selectionTrigger }: Quic
   const [emailError, setEmailError] = useState('');
   const [sending, setSending] = useState(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
+  const [honeypot, setHoneypot] = useState('');
+  const formLoadedAtRef = useRef(Date.now());
   const nameInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -67,6 +69,8 @@ export function QuickContactCard({ preselectedPlanType, selectionTrigger }: Quic
         'Cidade / UF': formattedLocation,
         Observação: notes.trim() || 'Solicitou contato rápido pela página inicial.',
       },
+      _hp: honeypot,
+      _ts: formLoadedAtRef.current,
     });
 
     setSending(false);
@@ -144,6 +148,20 @@ export function QuickContactCard({ preselectedPlanType, selectionTrigger }: Quic
 
           {/* Right Form Column */}
           <form onSubmit={handleSubmitEmail} className="lg:col-span-8 p-7 sm:p-9 space-y-4">
+            {/* Honeypot anti-bot invisível para visitantes humanos */}
+            <div aria-hidden="true" className="absolute -left-[9999px] opacity-0 pointer-events-none h-0 w-0 overflow-hidden">
+              <label htmlFor="quick-company-website">Website</label>
+              <input
+                id="quick-company-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </div>
+
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-[#1C394C] mb-1.5">

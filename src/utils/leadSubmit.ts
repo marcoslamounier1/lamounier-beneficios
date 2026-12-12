@@ -11,6 +11,8 @@ export interface LeadPayload {
   email?: string;
   phone?: string;
   details: Record<string, string>;
+  _hp?: string;
+  _ts?: number;
 }
 
 export interface SubmitResult {
@@ -37,6 +39,14 @@ export async function submitLeadByEmail(payload: LeadPayload): Promise<SubmitRes
         ok: true,
         mode: 'ajax',
         message: `Solicitação enviada com sucesso! Os dados foram encaminhados pelo portal ${SITE_CONFIG.portalBrand}.`,
+      };
+    }
+
+    if ((res.status === 400 || res.status === 429) && data.error) {
+      return {
+        ok: false,
+        mode: 'fallback',
+        message: data.error,
       };
     }
 

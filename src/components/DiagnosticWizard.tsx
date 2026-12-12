@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -123,6 +123,8 @@ export function DiagnosticWizard() {
   const [sendingEmail, setSendingEmail] = useState(false);
   const [emailFeedback, setEmailFeedback] = useState<{ ok: boolean; text: string } | null>(null);
   const [copiedSummary, setCopiedSummary] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
+  const formLoadedAtRef = useRef(Date.now());
 
   const totalSteps = 4;
 
@@ -216,6 +218,13 @@ export function DiagnosticWizard() {
   const recommendation = getRecommendation();
 
   const handleSendDiagnosticEmail = async () => {
+    if (!answers.phone.trim() && !answers.email.trim()) {
+      setEmailFeedback({
+        ok: false,
+        text: 'Volte ao passo anterior e informe um WhatsApp ou e-mail para podermos enviar seu retorno.',
+      });
+      return;
+    }
     setSendingEmail(true);
     setEmailFeedback(null);
     const res = await submitLeadByEmail({
@@ -234,6 +243,8 @@ export function DiagnosticWizard() {
         Recomendacao: recommendation.title,
         Observacoes: answers.notes || 'Nenhuma',
       },
+      _hp: honeypot,
+      _ts: formLoadedAtRef.current,
     });
     setSendingEmail(false);
     setEmailFeedback({ ok: res.ok, text: res.message });
@@ -478,6 +489,18 @@ export function DiagnosticWizard() {
                     )}
                   </div>
                   <div className="sm:col-span-2">
+                    <div aria-hidden="true" className="absolute -left-[9999px] opacity-0 pointer-events-none h-0 w-0 overflow-hidden">
+                      <label htmlFor="diag-company-website">Website</label>
+                      <input
+                        id="diag-company-website"
+                        name="website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={honeypot}
+                        onChange={(e) => setHoneypot(e.target.value)}
+                      />
+                    </div>
                     <LocationSelector
                       uf={answers.uf}
                       city={answers.city}

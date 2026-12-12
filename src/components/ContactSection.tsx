@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { CheckCircle2, Loader2, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { InstagramIcon } from './InstagramIcon';
 import { LinkedinIcon } from './LinkedinIcon';
@@ -21,6 +21,8 @@ export function ContactSection() {
   const [phoneError, setPhoneError] = useState('');
   const [emailError, setEmailError] = useState('');
   const [sending, setSending] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
+  const formLoadedAtRef = useRef(Date.now());
 
   const formattedLocation = city ? `${city}/${uf}` : uf;
 
@@ -45,6 +47,10 @@ export function ContactSection() {
       setEmailError('Informe um e-mail válido (ex.: nome@empresa.com.br).');
       return;
     }
+    if (!phone.trim() && !email.trim()) {
+      setPhoneError('Informe seu WhatsApp ou e-mail para podermos retornar seu contato.');
+      return;
+    }
     setPhoneError('');
     setEmailError('');
     setSending(true);
@@ -61,6 +67,8 @@ export function ContactSection() {
         Assunto: subject,
         Mensagem: message || 'Gostaria de agendar uma consultoria personalizada.',
       },
+      _hp: honeypot,
+      _ts: formLoadedAtRef.current,
     });
 
     setSending(false);
@@ -180,6 +188,20 @@ export function ContactSection() {
             </p>
 
             <form onSubmit={handleEmailSubmit} className="mt-7 space-y-4">
+              {/* Honeypot anti-bot invisível para visitantes humanos */}
+              <div aria-hidden="true" className="absolute -left-[9999px] opacity-0 pointer-events-none h-0 w-0 overflow-hidden">
+                <label htmlFor="contact-company-website">Website</label>
+                <input
+                  id="contact-company-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
+
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-[#1C394C] mb-1.5">
