@@ -6,6 +6,11 @@ export interface Article {
   readTime: string;
   date: string;
   featured?: boolean;
+  image: string;
+  imageFit?: 'cover' | 'contain';
+  sourceName: string;
+  sourceDetail: string;
+  sourceUrl: string;
   summary: string;
   keyTakeaways: string[];
   body: string[];
@@ -308,6 +313,11 @@ export const ARTICLES: Article[] = [
     readTime: '2 min de leitura',
     date: 'Campanha Ativa',
     featured: true,
+    image: '/images/promo-popup.jpeg',
+    imageFit: 'contain',
+    sourceName: 'Lamounier Benefícios',
+    sourceDetail: 'Conteúdo oficial • @gabriellalamounierconsultora',
+    sourceUrl: 'https://instagram.com/gabriellalamounierconsultora',
     summary:
       'Proteção para o seu hoje e o seu amanhã: mapeamos as melhores condições em operadoras regionais e nacionais para planos individuais, familiares, sênior 49+, MEIs e empresas.',
     keyTakeaways: [
@@ -333,6 +343,11 @@ export const ARTICLES: Article[] = [
     readTime: '4 min de leitura',
     date: 'Especial Reajustes',
     featured: false,
+    image: '/images/news/reajuste-auditoria.jpg',
+    imageFit: 'cover',
+    sourceName: 'ANS (gov.br)',
+    sourceDetail: 'Agência Nacional de Saúde Suplementar — Reajuste de Mensalidade',
+    sourceUrl: 'https://www.gov.br/ans/pt-br/assuntos/consumidor/reajuste-de-mensalidade',
     summary:
       'Receber a carta de reajuste anual não significa aceitar o primeiro percentual sem questionar. A partir do contrato atual, avaliamos valores, perfil de uso e alternativas de mercado para renegociar com segurança.',
     keyTakeaways: [
@@ -356,6 +371,11 @@ export const ARTICLES: Article[] = [
     category: 'Normativas ANS',
     readTime: '3 min de leitura',
     date: 'Normativas ANS',
+    image: '/images/news/carencias-ans.jpg',
+    imageFit: 'cover',
+    sourceName: 'ANS — RN nº 438/2018',
+    sourceDetail: 'Agência Nacional de Saúde Suplementar — Portabilidade de Carências',
+    sourceUrl: 'https://www.gov.br/ans/pt-br/assuntos/consumidor/portabilidade-de-carencias',
     summary:
       'Essa é a dúvida número 1 de quem busca plano de saúde. Explicamos de forma clara a diferença entre carência zero em contratos a partir de 30 vidas, portabilidade ANS e aproveitamento de carência.',
     keyTakeaways: [
@@ -379,6 +399,12 @@ export const ARTICLES: Article[] = [
     category: 'Dicas da Gabi',
     readTime: '3 min de leitura',
     date: 'Dica da Consultora',
+    image: '/images/news/regional-nacional.jpg',
+    imageFit: 'cover',
+    sourceName: 'ANS — Guia de Contratação',
+    sourceDetail: 'Agência Nacional de Saúde Suplementar — O que saber antes de contratar',
+    sourceUrl:
+      'https://www.gov.br/ans/pt-br/assuntos/consumidor/o-que-voce-precisa-saber-antes-de-contratar-um-plano-de-saude',
     summary:
       'Muitas empresas pagam por abrangência nacional para 100% da equipe mesmo quando apenas a diretoria viaja. Veja como combinar categorias e economizar com inteligência.',
     keyTakeaways: [
@@ -402,6 +428,12 @@ export const ARTICLES: Article[] = [
     category: 'Normativas ANS',
     readTime: '4 min de leitura',
     date: 'Normativas ANS',
+    image: '/images/news/normativas-mei.jpg',
+    imageFit: 'cover',
+    sourceName: 'ANS — RN nº 565/2022',
+    sourceDetail: 'Agência Nacional de Saúde Suplementar — Reajuste de Planos Coletivos',
+    sourceUrl:
+      'https://www.gov.br/ans/pt-br/assuntos/consumidor/reajuste-de-mensalidade/reajuste-anual-de-planos-coletivos',
     summary:
       'Diferente dos planos individuais, contratos empresariais e MEIs seguem regras específicas da ANS para reajuste e rescisão. Conhecê-las evita surpresas na renovação.',
     keyTakeaways: [

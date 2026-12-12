@@ -5,6 +5,7 @@ import {
   BookOpen,
   CheckCircle2,
   Clock,
+  ExternalLink,
   MessageCircle,
   Newspaper,
   Search,
@@ -134,78 +135,135 @@ export function NewsPage() {
             </div>
           ) : (
             <div className="grid md:grid-cols-2 gap-6">
-              {filtered.map((article) => (
-                <article
-                  key={article.id}
-                  onClick={() => setSelectedArticle(article)}
-                  className={`group rounded-2xl border transition-all duration-300 cursor-pointer flex flex-col justify-between p-7 sm:p-8 ${
-                    article.featured && activeCategory === 'Todos' && !query
-                      ? 'md:col-span-2 bg-[#0B1E2D] text-white border-[#0B1E2D] hover:shadow-2xl'
-                      : 'bg-[#f8f9fa] hover:bg-white border-[#0B1E2D]/10 hover:border-[#1C394C]/40 hover:shadow-xl text-[#0B1E2D]'
-                  }`}
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center gap-3 text-xs mb-4">
-                      <span
-                        className={`px-3 py-1 rounded-full font-semibold ${
-                          article.featured && activeCategory === 'Todos' && !query
-                            ? 'bg-[#C5A47E]/20 text-[#C5A47E]'
-                            : 'bg-[#0B1E2D]/8 text-[#1C394C]'
+              {filtered.map((article) => {
+                const isFeatured = Boolean(article.featured && activeCategory === 'Todos' && !query);
+
+                if (isFeatured) {
+                  return (
+                    <article
+                      key={article.id}
+                      onClick={() => setSelectedArticle(article)}
+                      className="group md:col-span-2 rounded-2xl border border-[#0B1E2D] bg-[#0B1E2D] text-white hover:shadow-2xl transition-all duration-300 cursor-pointer overflow-hidden grid md:grid-cols-12"
+                    >
+                      <div className="md:col-span-5 bg-[#071520] flex items-center justify-center overflow-hidden min-h-[260px]">
+                        <img
+                          src={article.image}
+                          alt={article.title}
+                          className={
+                            article.imageFit === 'contain'
+                              ? 'w-full max-h-[380px] object-contain p-4 transition-transform duration-500 group-hover:scale-[1.02]'
+                              : 'w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]'
+                          }
+                        />
+                      </div>
+
+                      <div className="md:col-span-7 p-7 sm:p-9 flex flex-col justify-between">
+                        <div>
+                          <div className="flex flex-wrap items-center gap-3 text-xs mb-4">
+                            <span className="px-3 py-1 rounded-full font-semibold bg-[#C5A47E]/20 text-[#C5A47E]">
+                              {article.category}
+                            </span>
+                            <span className="inline-flex items-center gap-1 text-white/65">
+                              <Clock className="w-3.5 h-3.5" />
+                              {article.readTime}
+                            </span>
+                            <span className="text-white/55">• {article.date}</span>
+                          </div>
+
+                          <h2 className="text-2xl sm:text-3xl font-semibold leading-snug text-white group-hover:underline decoration-[#C5A47E] underline-offset-4">
+                            {article.title}
+                          </h2>
+
+                          <p className="mt-3 text-sm leading-relaxed text-white/75">
+                            {article.summary}
+                          </p>
+                        </div>
+
+                        <div className="mt-6 pt-5 border-t border-white/12 flex flex-wrap items-center justify-between gap-3">
+                          <a
+                            href={article.sourceUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            title={`Abrir fonte oficial: ${article.sourceDetail}`}
+                            className="inline-flex items-center gap-1.5 text-xs text-white/75 hover:text-[#C5A47E] transition-colors"
+                          >
+                            <ExternalLink className="w-3.5 h-3.5 text-[#C5A47E]" />
+                            Fonte: {article.sourceName}
+                          </a>
+
+                          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white">
+                            <BookOpen className="w-4 h-4 text-[#C5A47E]" />
+                            Ler análise completa
+                            <ArrowUpRight className="w-4 h-4 text-[#C5A47E] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          </span>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                }
+
+                return (
+                  <article
+                    key={article.id}
+                    onClick={() => setSelectedArticle(article)}
+                    className="group rounded-2xl border bg-[#f8f9fa] hover:bg-white border-[#0B1E2D]/10 hover:border-[#1C394C]/40 hover:shadow-xl text-[#0B1E2D] transition-all duration-300 cursor-pointer overflow-hidden flex flex-col"
+                  >
+                    <div className="relative aspect-[16/9] w-full bg-[#0B1E2D] overflow-hidden">
+                      <img
+                        src={article.image}
+                        alt={article.title}
+                        loading="lazy"
+                        className={`w-full h-full transition-transform duration-500 group-hover:scale-[1.03] ${
+                          article.imageFit === 'contain' ? 'object-contain p-3' : 'object-cover object-center'
                         }`}
-                      >
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1E2D]/55 via-transparent to-transparent pointer-events-none" />
+                      <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#0B1E2D]/85 backdrop-blur-sm text-[#C5A47E] text-xs font-semibold border border-white/10">
                         {article.category}
-                      </span>
-                      <span
-                        className={`inline-flex items-center gap-1 ${
-                          article.featured && activeCategory === 'Todos' && !query
-                            ? 'text-white/65'
-                            : 'text-[#1C394C]/65'
-                        }`}
-                      >
-                        <Clock className="w-3.5 h-3.5" />
-                        {article.readTime}
-                      </span>
-                      <span
-                        className={
-                          article.featured && activeCategory === 'Todos' && !query
-                            ? 'text-white/55'
-                            : 'text-[#1C394C]/55'
-                        }
-                      >
-                        • {article.date}
                       </span>
                     </div>
 
-                    <h2
-                      className={`text-2xl sm:text-3xl font-semibold leading-snug group-hover:underline decoration-[#C5A47E] underline-offset-4 ${
-                        article.featured && activeCategory === 'Todos' && !query
-                          ? 'text-white max-w-4xl'
-                          : 'text-[#0B1E2D]'
-                      }`}
-                    >
-                      {article.title}
-                    </h2>
+                    <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-3.5">
+                          <a
+                            href={article.sourceUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            title={`Abrir fonte oficial: ${article.sourceDetail}`}
+                            className="inline-flex items-center gap-1.5 text-[#1C394C] hover:text-[#0B1E2D] font-semibold hover:underline"
+                          >
+                            <ExternalLink className="w-3.5 h-3.5 text-[#C5A47E] shrink-0" />
+                            <span>Fonte: {article.sourceName}</span>
+                          </a>
+                          <span className="inline-flex items-center gap-1 text-[#1C394C]/65">
+                            <Clock className="w-3.5 h-3.5" />
+                            {article.readTime}
+                          </span>
+                        </div>
 
-                    <p
-                      className={`mt-3 text-sm leading-relaxed ${
-                        article.featured && activeCategory === 'Todos' && !query
-                          ? 'text-white/75 max-w-3xl'
-                          : 'text-[#1C394C]/80'
-                      }`}
-                    >
-                      {article.summary}
-                    </p>
-                  </div>
+                        <h2 className="text-2xl font-semibold leading-snug text-[#0B1E2D] group-hover:underline decoration-[#C5A47E] underline-offset-4">
+                          {article.title}
+                        </h2>
 
-                  <div className="mt-6 pt-5 border-t border-current/10 flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider">
-                      <BookOpen className="w-4 h-4 text-[#C5A47E]" />
-                      Ler análise completa
-                    </span>
-                    <ArrowUpRight className="w-5 h-5 text-[#C5A47E] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </div>
-                </article>
-              ))}
+                        <p className="mt-3 text-sm leading-relaxed text-[#1C394C]/80">
+                          {article.summary}
+                        </p>
+                      </div>
+
+                      <div className="mt-6 pt-5 border-t border-[#0B1E2D]/10 flex items-center justify-between">
+                        <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider">
+                          <BookOpen className="w-4 h-4 text-[#C5A47E]" />
+                          Ler análise completa
+                        </span>
+                        <ArrowUpRight className="w-5 h-5 text-[#C5A47E] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           )}
         </div>
@@ -266,7 +324,7 @@ export function NewsPage() {
             className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#CCCCCC]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="sticky top-0 bg-[#0B1E2D] text-white px-6 sm:px-8 py-5 flex items-center justify-between">
+            <div className="sticky top-0 z-10 bg-[#0B1E2D] text-white px-6 sm:px-8 py-5 flex items-center justify-between">
               <div className="flex items-center gap-2.5 text-xs">
                 <span className="px-2.5 py-1 rounded-full bg-[#C5A47E]/20 text-[#C5A47E] font-semibold">
                   {selectedArticle.category}
@@ -281,6 +339,18 @@ export function NewsPage() {
               >
                 <X className="w-5 h-5" />
               </button>
+            </div>
+
+            <div className="bg-[#0B1E2D] w-full overflow-hidden flex items-center justify-center">
+              <img
+                src={selectedArticle.image}
+                alt={selectedArticle.title}
+                className={
+                  selectedArticle.imageFit === 'contain'
+                    ? 'w-full max-h-[380px] object-contain p-3'
+                    : 'w-full aspect-[16/9] max-h-[320px] object-cover object-center'
+                }
+              />
             </div>
 
             <div className="p-6 sm:p-8">
@@ -309,6 +379,26 @@ export function NewsPage() {
                 {selectedArticle.body.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
+              </div>
+
+              <div className="mt-7 p-4 rounded-xl bg-[#f8f9fa] border border-[#0B1E2D]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="text-[10px] font-bold uppercase tracking-widest text-[#1C394C]/65">
+                    Fonte & Referência Oficial
+                  </div>
+                  <div className="text-xs sm:text-sm font-semibold text-[#0B1E2D] mt-0.5">
+                    {selectedArticle.sourceDetail}
+                  </div>
+                </div>
+                <a
+                  href={selectedArticle.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-[#0B1E2D] text-[#0B1E2D] hover:text-white border border-[#0B1E2D]/15 text-xs font-semibold transition-colors shrink-0 self-start sm:self-center"
+                >
+                  Acessar fonte
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
               </div>
 
               <div className="mt-8 pt-6 border-t border-[#EFEFEF] flex flex-col sm:flex-row items-center justify-between gap-4">
