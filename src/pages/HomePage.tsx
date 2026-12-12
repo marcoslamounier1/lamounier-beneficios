@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
+  Baby,
   BookOpen,
   CheckCircle2,
   Clock,
@@ -27,11 +28,22 @@ import { QuickContactCard } from '../components/QuickContactCard';
 
 export function HomePage() {
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
+  const [quickPlanType, setQuickPlanType] = useState<string | undefined>(undefined);
+  const [quickTrigger, setQuickTrigger] = useState(0);
   const featuredNews = (PROMO_POPUP.active
     ? ARTICLES.filter((a) => a.id !== PROMO_POPUP.articleId)
     : ARTICLES
   ).slice(0, 3);
   const homeOperators = OPERATORS.filter((op) => op.featuredOnHome);
+
+  const handleSelectInfantLead = () => {
+    setQuickPlanType('Recém-Nascido (RN) / Criança (Infantil)');
+    setQuickTrigger((n) => n + 1);
+    const el = document.getElementById('solicitar-consultoria');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
     <div>
@@ -56,7 +68,7 @@ export function HomePage() {
               </h1>
 
               <p className="mt-6 text-sm sm:text-base text-white/78 max-w-2xl leading-relaxed">
-                Atendimento regional e nacional para <strong className="text-white">empresas, indústrias, MEIs, planos individuais e famílias</strong> — com revisão técnica de valores do contrato atual, pesquisa de mercado e orientação segura sobre reajustes e normativas da ANS.
+                Atendimento regional e nacional para <strong className="text-white">empresas, indústrias, MEIs, planos individuais, infantis (RN) e famílias</strong> — com revisão técnica de valores do contrato atual, pesquisa de mercado e orientação segura sobre reajustes e normativas da ANS.
               </p>
 
               <div className="mt-8 flex flex-col sm:flex-row gap-3.5">
@@ -239,8 +251,79 @@ export function HomePage() {
         </section>
       )}
 
+      {/* 2.55 INFANT & NEWBORN (RN) HIGHLIGHT */}
+      <section className="py-12 bg-white border-b border-[#0B1E2D]/8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-2xl overflow-hidden border border-[#0B1E2D]/12 bg-[#f8f9fa] shadow-[0_18px_45px_-22px_rgba(11,30,45,0.16)] grid lg:grid-cols-12 items-stretch">
+            <div className="lg:col-span-5 relative bg-[#0B1E2D] min-h-[260px] lg:min-h-full overflow-hidden">
+              <img
+                src="/images/infantil-rn.jpg"
+                alt="Mãe sorrindo com bebê no colo — Planos de saúde para recém-nascidos e crianças"
+                loading="lazy"
+                className="w-full h-full object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B1E2D]/60 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-4 left-4 right-4 flex items-center gap-2 text-white">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B1E2D]/85 backdrop-blur-sm border border-white/15 text-[11px] font-semibold text-[#C5A47E]">
+                  <Baby className="w-3.5 h-3.5" />
+                  0 a 18 anos • Atendimento Caso a Caso
+                </span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.22em] uppercase text-[#1C394C]">
+                <Baby className="w-4 h-4 text-[#C5A47E]" />
+                Planos para Recém-Nascidos (RN) & Crianças
+              </span>
+
+              <h2 className="mt-2.5 text-3xl sm:text-4xl font-semibold text-[#0B1E2D] leading-tight">
+                Procurando plano de saúde apenas para seu bebê ou filho(a)?
+              </h2>
+
+              <p className="mt-3 text-sm sm:text-base text-[#1C394C]/80 leading-relaxed">
+                A contratação para <strong className="text-[#0B1E2D]">recém-nascidos (RN) e crianças</strong> exige atenção redobrada com regras de aceitação, prazos de carência, pronto-socorro pediátrico e valores. A Gabriella analisa o seu caso pessoalmente para indicar o caminho mais seguro.
+              </p>
+
+              <div className="mt-5 grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-[#0B1E2D]/85">
+                <div className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#C5A47E] shrink-0 mt-0.5" />
+                  <span>Análise caso a caso para contratação exclusiva para a criança</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#C5A47E] shrink-0 mt-0.5" />
+                  <span>Orientação sobre carências, prazo de RN e rede pediátrica 24h</span>
+                </div>
+              </div>
+
+              <div className="mt-7 flex flex-col sm:flex-row gap-3">
+                <button
+                  type="button"
+                  onClick={handleSelectInfantLead}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#0B1E2D] hover:bg-[#1C394C] text-white text-sm font-bold transition-colors cursor-pointer"
+                >
+                  Solicitar Estudo Infantil / RN
+                  <ArrowRight className="w-4 h-4 text-[#C5A47E]" />
+                </button>
+                <a
+                  href={buildWhatsAppUrl(
+                    '*Origem: Destaque Home - Plano Infantil / RN*\nOla Gabriella! Estou procurando plano de saude para recem-nascido (RN) ou crianca e gostaria de uma analise do meu caso.'
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-[#0B1E2D]/20 hover:border-[#0B1E2D] bg-white text-[#0B1E2D] text-sm font-semibold transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#1C394C]" />
+                  Tirar dúvida no WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 2.6 QUICK CONSULTATION FORM DIRECTLY ON HOME */}
-      <QuickContactCard />
+      <QuickContactCard preselectedPlanType={quickPlanType} selectionTrigger={quickTrigger} />
 
       {/* 3. TWO FEATURED INTERACTIVE TOOLS (SHORTCUTS) */}
       <section className="py-16 bg-[#EFEFEF]">

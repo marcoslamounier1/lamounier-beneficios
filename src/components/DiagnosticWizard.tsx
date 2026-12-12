@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  Baby,
   Building2,
   CheckCircle2,
   Copy,
@@ -23,6 +24,7 @@ type ProfileType =
   | 'Empresas & Indústrias (CNPJ)'
   | 'Empreendedor (MEI)'
   | 'Plano Individual'
+  | 'Recém-Nascido (RN) / Criança (Infantil)'
   | 'Família & Sênior (49+)'
   | '';
 
@@ -72,6 +74,12 @@ const PROFILES: { value: ProfileType; label: string; desc: string; icon: typeof 
     label: 'Plano Individual',
     desc: 'Planos individuais (1 vida) e coletivos por adesão com as melhores operadoras e administradoras.',
     icon: User,
+  },
+  {
+    value: 'Recém-Nascido (RN) / Criança (Infantil)',
+    label: 'Recém-Nascido & Criança',
+    desc: 'Estudo caso a caso para bebês (RN) e crianças — incluindo contratação exclusiva para o menor.',
+    icon: Baby,
   },
   {
     value: 'Família & Sênior (49+)',
@@ -150,6 +158,14 @@ export function DiagnosticWizard() {
         title: 'Curadoria de Tabelas Empresariais para MEI',
         summary:
           'Verificaremos elegibilidade do seu MEI, regras de carência e o melhor equilíbrio entre abrangência regional ou nacional para você e sua família.',
+      };
+    }
+    if (answers.profile === 'Recém-Nascido (RN) / Criança (Infantil)') {
+      return {
+        badge: 'Atendimento Especializado • Infantil & RN',
+        title: 'Análise Consultiva Caso a Caso para Recém-Nascido ou Criança',
+        summary:
+          'Planos para bebês (RN) e crianças possuem regras específicas de carência, elegibilidade e rede pediátrica. A Gabriella analisará pessoalmente o seu caso para indicar a alternativa mais segura.',
       };
     }
     if (answers.profile === 'Plano Individual') {
@@ -257,7 +273,7 @@ export function DiagnosticWizard() {
                   Selecione o perfil que melhor representa sua necessidade hoje.
                 </p>
 
-                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {PROFILES.map((item) => {
                     const Icon = item.icon;
                     const active = answers.profile === item.value;

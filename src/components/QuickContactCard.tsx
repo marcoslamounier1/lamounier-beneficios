@@ -1,22 +1,37 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { CheckCircle2, Loader2, MessageCircle, Send, ShieldCheck } from 'lucide-react';
 import { buildWhatsAppUrl } from '../data/siteConfig';
 import { submitLeadByEmail } from '../utils/leadSubmit';
 import { formatBrazilPhone, isValidBrazilPhone, isValidEmail } from '../utils/formatters';
 import { LocationSelector } from './LocationSelector';
 
-export function QuickContactCard() {
+interface QuickContactCardProps {
+  preselectedPlanType?: string;
+  selectionTrigger?: number;
+}
+
+export function QuickContactCard({ preselectedPlanType, selectionTrigger }: QuickContactCardProps) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [uf, setUf] = useState('DF');
   const [city, setCity] = useState('Brasília (Plano Piloto)');
-  const [planType, setPlanType] = useState('Plano Individual');
+  const [planType, setPlanType] = useState(preselectedPlanType || 'Plano Individual');
   const [notes, setNotes] = useState('');
   const [phoneError, setPhoneError] = useState('');
   const [emailError, setEmailError] = useState('');
   const [sending, setSending] = useState(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
+  const nameInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (preselectedPlanType && selectionTrigger) {
+      setPlanType(preselectedPlanType);
+      setTimeout(() => {
+        nameInputRef.current?.focus({ preventScroll: true });
+      }, 350);
+    }
+  }, [preselectedPlanType, selectionTrigger]);
 
   const formattedLocation = city ? `${city}/${uf}` : uf;
 
@@ -107,7 +122,7 @@ export function QuickContactCard() {
                 Solicite sua consultoria agora mesmo
               </h2>
               <p className="mt-3 text-xs sm:text-sm text-white/80 leading-relaxed">
-                Prefere que a Gabriella entre em contato com você? Preencha seus dados básicos ao lado — sem burocracia — para planos individuais, familiares, MEIs, empresas ou auditoria de contrato.
+                Prefere que a Gabriella entre em contato com você? Preencha seus dados básicos ao lado — sem burocracia — para planos individuais, infantis/RN, familiares, MEIs, empresas ou auditoria de contrato.
               </p>
             </div>
 
@@ -135,6 +150,7 @@ export function QuickContactCard() {
                   Seu nome ou empresa *
                 </label>
                 <input
+                  ref={nameInputRef}
                   required
                   type="text"
                   value={name}
@@ -178,6 +194,7 @@ export function QuickContactCard() {
                   className="w-full px-4 py-3 rounded-xl border border-[#CCCCCC] focus:border-[#0B1E2D] focus:outline-none text-sm bg-white"
                 >
                   <option>Plano Individual</option>
+                  <option>Recém-Nascido (RN) / Criança (Infantil)</option>
                   <option>Plano Familiar / Sênior (49+)</option>
                   <option>Empreendedor (MEI)</option>
                   <option>Empresas & Indústrias (CNPJ)</option>
@@ -223,7 +240,11 @@ export function QuickContactCard() {
                 type="text"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="Ex.: Quantidade de vidas, idade, hospital desejado ou operadora atual..."
+                placeholder={
+                  planType === 'Recém-Nascido (RN) / Criança (Infantil)'
+                    ? 'Ex.: Idade do bebê ou criança, se busca plano apenas para a criança e hospital de preferência...'
+                    : 'Ex.: Quantidade de vidas, idade, hospital desejado ou operadora atual...'
+                }
                 className="w-full px-4 py-3 rounded-xl border border-[#CCCCCC] focus:border-[#0B1E2D] focus:outline-none text-sm"
               />
             </div>

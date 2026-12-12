@@ -257,10 +257,10 @@ export const SERVICES_PJ = [
 
 export const SERVICES_PF = [
   {
-    tag: 'Para Você (1 Vida)',
-    title: 'Planos Individuais & Coletivos por Adesão',
+    tag: 'Para Você & Crianças (1 Vida)',
+    title: 'Planos Individuais, Infantis (RN) & Adesão',
     description:
-      'Opções individuais regulamentadas pela ANS e planos por adesão via nossas administradoras parceiras (Qualicorp, Allcare, Supermed, Servix e outras), desenhados para o seu perfil e orçamento.',
+      'Opções individuais regulamentadas pela ANS, estudo caso a caso para recém-nascidos (RN) e crianças e planos por adesão via nossas administradoras parceiras (Qualicorp, Allcare, Supermed, Servix e outras).',
   },
   {
     tag: 'Família & 49+',
