@@ -1,7 +1,11 @@
 import { SITE_CONFIG } from '../data/siteConfig';
 
 export interface LeadPayload {
-  origin: 'Solicitar Contato' | 'Diagnóstico Interativo' | 'Termômetro de Auditoria';
+  origin:
+    | 'Solicitar Contato'
+    | 'Solicitar Consultoria (Home)'
+    | 'Diagnóstico Interativo'
+    | 'Termômetro de Auditoria';
   subject: string;
   name: string;
   email?: string;

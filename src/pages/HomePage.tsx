@@ -22,6 +22,7 @@ import {
   SITE_CONFIG,
   buildWhatsAppUrl,
 } from '../data/siteConfig';
+import { QuickContactCard } from '../components/QuickContactCard';
 
 export function HomePage() {
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
@@ -233,6 +234,9 @@ export function HomePage() {
           </div>
         </section>
       )}
+
+      {/* 2.6 QUICK CONSULTATION FORM DIRECTLY ON HOME */}
+      <QuickContactCard />
 
       {/* 3. TWO FEATURED INTERACTIVE TOOLS (SHORTCUTS) */}
       <section className="py-16 bg-[#EFEFEF]">
