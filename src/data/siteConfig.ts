@@ -346,8 +346,8 @@ export const ARTICLES: Article[] = [
     image: '/images/news/reajuste-auditoria.jpg',
     imageFit: 'cover',
     sourceName: 'ANS (gov.br)',
-    sourceDetail: 'Agência Nacional de Saúde Suplementar — Reajuste de Mensalidade',
-    sourceUrl: 'https://www.gov.br/ans/pt-br/assuntos/consumidor/reajuste-de-mensalidade',
+    sourceDetail: 'Agência Nacional de Saúde Suplementar — Reajuste/Variação de Mensalidade',
+    sourceUrl: 'https://www.gov.br/ans/pt-br/assuntos/consumidor/reajuste-variacao-de-mensalidade',
     summary:
       'Receber a carta de reajuste anual não significa aceitar o primeiro percentual sem questionar. A partir do contrato atual, avaliamos valores, perfil de uso e alternativas de mercado para renegociar com segurança.',
     keyTakeaways: [
@@ -401,10 +401,9 @@ export const ARTICLES: Article[] = [
     date: 'Dica da Consultora',
     image: '/images/news/regional-nacional.jpg',
     imageFit: 'cover',
-    sourceName: 'ANS — Guia de Contratação',
-    sourceDetail: 'Agência Nacional de Saúde Suplementar — O que saber antes de contratar',
-    sourceUrl:
-      'https://www.gov.br/ans/pt-br/assuntos/consumidor/o-que-voce-precisa-saber-antes-de-contratar-um-plano-de-saude',
+    sourceName: 'ANS — Contratação',
+    sourceDetail: 'Agência Nacional de Saúde Suplementar — Contratação e Troca de Plano',
+    sourceUrl: 'https://www.gov.br/ans/pt-br/assuntos/contratacao-e-troca-de-plano',
     summary:
       'Muitas empresas pagam por abrangência nacional para 100% da equipe mesmo quando apenas a diretoria viaja. Veja como combinar categorias e economizar com inteligência.',
     keyTakeaways: [
@@ -431,9 +430,9 @@ export const ARTICLES: Article[] = [
     image: '/images/news/normativas-mei.jpg',
     imageFit: 'cover',
     sourceName: 'ANS — RN nº 565/2022',
-    sourceDetail: 'Agência Nacional de Saúde Suplementar — Reajuste de Planos Coletivos',
+    sourceDetail: 'Agência Nacional de Saúde Suplementar — Reajuste Anual de Planos Coletivos',
     sourceUrl:
-      'https://www.gov.br/ans/pt-br/assuntos/consumidor/reajuste-de-mensalidade/reajuste-anual-de-planos-coletivos',
+      'https://www.gov.br/ans/pt-br/assuntos/consumidor/reajuste-variacao-de-mensalidade/reajuste-anual-de-planos-coletivos',
     summary:
       'Diferente dos planos individuais, contratos empresariais e MEIs seguem regras específicas da ANS para reajuste e rescisão. Conhecê-las evita surpresas na renovação.',
     keyTakeaways: [
